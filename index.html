@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adam Perbost</title>
+<meta name="description" content="Adam Perbost, PhD student in machine learning at Inria and ENS (SIERRA team), working on generative modeling and diffusion models.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ---------- Design tokens: change colours and fonts here ---------- */
+:root {
+  --bg: #FFFFFF;
+  --ink: #17201F;
+  --muted: #46524F;
+  --line: #DDE5E3;
+  --accent: #0E5A5A;
+  --accent-dark: #083C3C;
+  --accent-soft: #E3EFED;
+  --underline: #A9CBC7;
+  --sans: 'IBM Plex Sans', 'Segoe UI', Helvetica, Arial, sans-serif;
+  --mono: 'IBM Plex Mono', Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16.5px;
+  line-height: 1.62;
+}
+p { margin: 0; }
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: var(--underline);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+a:hover { color: var(--accent-dark); text-decoration-color: var(--accent-dark); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+
+.page {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 24px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+/* ---------- Top bar ---------- */
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px 24px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+.topbar a { text-decoration: none; padding: 10px 0; }
+.topbar .site-name { font-weight: 600; font-size: 17px; color: var(--ink); }
+.topbar nav { display: flex; flex-wrap: wrap; gap: 4px 28px; font-family: var(--mono); font-size: 14px; }
+.topbar nav a { color: var(--muted); }
+.topbar nav a:hover { color: var(--accent); }
+
+/* ---------- About ---------- */
+.about { display: flex; flex-wrap: wrap; gap: 28px 40px; align-items: flex-start; }
+.photo {
+  width: 184px;
+  height: 184px;
+  flex: none;
+  border-radius: 10px;
+  border: 1px solid #D3DDDA;
+  background: #E9EFED;
+  object-fit: cover;
+}
+.photo-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.about-text { flex: 999 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+h1 { margin: 0 0 6px; font-weight: 600; font-size: 38px; line-height: 1.15; letter-spacing: -0.02em; }
+.role { color: var(--muted); font-size: 17.5px; }
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 22px; font-size: 15.5px; }
+.links a { padding: 10px 0; }
+
+/* ---------- Sections ---------- */
+section.block { display: flex; flex-direction: column; gap: 20px; }
+h2 { margin: 0; font-weight: 600; font-size: 24px; line-height: 1.2; letter-spacing: -0.01em; }
+
+/* ---------- News timeline ---------- */
+.timeline {
+  list-style: none;
+  margin: 0 0 0 5px;
+  padding: 0;
+  border-left: 2px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.timeline li { position: relative; padding-left: 24px; display: flex; flex-direction: column; gap: 2px; }
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: 6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--accent);
+}
+.timeline li:first-child::before { background: var(--accent); } /* most recent item */
+.timeline time { font-family: var(--mono); font-size: 13.5px; color: var(--muted); }
+
+/* ---------- Publications ---------- */
+.pubs { display: flex; flex-direction: column; gap: 14px; }
+.pub {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 22px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.venue {
+  align-self: flex-start;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+.pub-title { margin: 0; font-weight: 600; font-size: 18px; line-height: 1.35; }
+.me { font-weight: 600; }
+.pub-note { color: var(--muted); font-size: 15.5px; }
+.pub-links { display: flex; flex-wrap: wrap; gap: 0 20px; font-size: 15.5px; }
+.pub-links a { padding: 9px 0; }
+
+/* ---------- Footer ---------- */
+footer { padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14.5px; }
+
+@media (max-width: 480px) {
+  h1 { font-size: 32px; }
+  .pub { padding: 16px 16px 8px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="topbar">
+    <a class="site-name" href="#about">Adam Perbost</a>
+    <nav aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#news">News</a>
+      <a href="#publications">Publications</a>
+      <a href="cv.pdf">CV</a>
+    </nav>
+  </header>
+
+  <!-- ==================== ABOUT ==================== -->
+  <section class="about" id="about">
+    <img class="photo" src="photo.jpeg" alt="Portrait of Adam Perbost" width="184" height="184">
+
+    <div class="about-text">
+      <div>
+        <h1>Adam Perbost</h1>
+        <p class="role">PhD student in machine learning · Inria &amp; ENS, Paris</p>
+      </div>
+
+      <p>I am a PhD student at <a href="https://www.inria.fr/en">Inria</a> and <a href="https://www.ens.psl.eu/en">École normale supérieure</a> (ENS), in the <a href="https://sierra-mlopt.github.io">SIERRA</a> team, advised by <a href="https://www.di.ens.fr/~fbach/">Francis Bach</a> and <a href="https://pierremarion23.github.io/">Pierre Marion</a>. My work focuses on generative modeling, especially diffusion models: I study how they generate samples and how they are trained, with the aim of turning theory into better algorithms.</p>
+
+      <p>Before that, I received an MSc in probability and statistics from <a href="https://www.ens-lyon.fr/en">ENS Lyon</a> and an engineering degree from <a href="https://www.minesparis.psl.eu/en/">Mines Paris</a>.</p>
+
+      <div class="links">
+        <a href="https://www.linkedin.com/in/adam-perbost/">LinkedIn</a>
+        <a href="https://github.com/aperbost">GitHub</a>
+        <a href="cv.pdf">CV</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== NEWS ==================== -->
+  <section class="block" id="news">
+    <h2>News</h2>
+    <ul class="timeline">
+      <li>
+        <time>Dec 2026</time>
+        <span>Attending NeurIPS 2026 in Paris to present our paper at the PriGM workshop.</span>
+      </li>
+            <li>
+        <time>Oct 2026</time>
+        <span>Presented a poster on our work on diffusion models and Langevin sampling at the <a href="https://gdr-iasis.cnrs.fr/reunions/modeles-generatifs-diffusion-flow-matching/">GdR IASIS</a> day on generative models, Lyon (<a href="poster-diffusion-langevin.pdf">poster</a>).</span>
+      </li>
+      <li>
+        <time>Oct 2026</time>
+        <span>New preprint on arXiv: <a href="paper-diffusion-Langevin.pdf">Diffusion Removes Langevin's Conditioning Dependence: A Sharp Gaussian Analysis</a>.</span>
+      </li>
+      <li>
+        <time>Oct 2026</time>
+        <span>Started my PhD in the SIERRA team at Inria and ENS.</span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ==================== PUBLICATIONS ==================== -->
+  <section class="block" id="publications">
+    <h2>Publications</h2>
+    <div class="pubs">
+
+      <article class="pub">
+        <span class="venue">Preprint · 2026</span>
+        <h3 class="pub-title">Diffusion Removes Langevin's Conditioning Dependence: A Sharp Gaussian Analysis</h3>
+        <p><span class="me">Adam Perbost</span>, Francis Bach, Pierre Marion</p>
+        <p class="pub-note">A short version appeared at the NeurIPS 2026 Workshop on Principles of Generative Modeling (PriGM).</p>        <div class="pub-links">
+          <a href="paper-diffusion-Langevin.pdf">arXiv</a>
+        </div>
+      </article>
+
+      <article class="pub">
+        <span class="venue">NeurIPS 2026 Workshop · PriGM</span>
+        <h3 class="pub-title">Diffusion Removes Langevin's Conditioning Dependence: A Sharp Gaussian Analysis</h3>
+        <p><span class="me">Adam Perbost</span>, Francis Bach, Pierre Marion</p>
+        <p class="pub-note">Workshop on Principles of Generative Modeling. Short version of the preprint above.</p>        <div class="pub-links">
+          <a href="workshop-paper-diffusion-Langevin.pdf">Paper</a>
+          <a href="poster-diffusion-langevin.pdf">Poster</a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <footer>Last updated December 2026</footer>
+
+</div>
+<script>
+  // Opens external links and PDFs in a new tab
+  document.querySelectorAll('a[href^="http"], a[href$=".pdf"]').forEach(function (a) {
+    a.target = '_blank';
+    a.rel = 'noopener';
+  });
+</script>
+</body>
+</html>
