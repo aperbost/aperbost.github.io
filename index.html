@@ -3,8 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Adam Perbost</title>
+<title>Adam Perbost · PhD student at Inria &amp; ENS</title>
 <meta name="description" content="Adam Perbost, PhD student in machine learning at Inria and ENS (SIERRA team), working on generative modeling and diffusion models.">
+<!-- Preview when the link is shared (LinkedIn, Slack, messages...) -->
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Adam Perbost">
+<meta property="og:description" content="PhD student in machine learning at Inria and ENS (SIERRA team), working on diffusion models.">
+<meta property="og:url" content="https://aperbost.github.io/">
+<meta property="og:image" content="https://aperbost.github.io/photo.jpeg">
+
+<!-- Information for search engines -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Adam Perbost",
+  "url": "https://aperbost.github.io/",
+  "image": "https://aperbost.github.io/photo.jpeg",
+  "jobTitle": "PhD student",
+  "affiliation": [
+    { "@type": "Organization", "name": "Inria" },
+    { "@type": "Organization", "name": "École normale supérieure" }
+  ],
+  "alumniOf": [
+    { "@type": "CollegeOrUniversity", "name": "ENS Lyon" },
+    { "@type": "CollegeOrUniversity", "name": "Mines Paris" }
+  ],
+  "sameAs": [
+    "https://www.linkedin.com/in/adam-perbost/",
+    "https://github.com/aperbost"
+  ]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -181,7 +211,6 @@ footer { padding-top: 18px; border-top: 1px solid var(--line); color: var(--mute
     <div class="about-text">
       <div>
         <h1>Adam Perbost</h1>
-        <p class="role">PhD student in machine learning · Inria &amp; ENS, Paris</p>
       </div>
 
       <p>I am a PhD student at <a href="https://www.inria.fr/en">Inria</a> and <a href="https://www.ens.psl.eu/en">École normale supérieure</a> (ENS), in the <a href="https://sierra-mlopt.github.io">SIERRA</a> team, advised by <a href="https://www.di.ens.fr/~fbach/">Francis Bach</a> and <a href="https://pierremarion23.github.io/">Pierre Marion</a>. My work focuses on generative modeling, especially diffusion models: I study how they generate samples and how they are trained, with the aim of turning theory into better algorithms.</p>
@@ -189,6 +218,7 @@ footer { padding-top: 18px; border-top: 1px solid var(--line); color: var(--mute
       <p>Before that, I received an MSc in probability and statistics from <a href="https://www.ens-lyon.fr/en">ENS Lyon</a> and an engineering degree from <a href="https://www.minesparis.psl.eu/en/">Mines Paris</a>.</p>
 
       <div class="links">
+        <span>adam.perbost [at] inria.fr</span>
         <a href="https://www.linkedin.com/in/adam-perbost/">LinkedIn</a>
         <a href="https://github.com/aperbost">GitHub</a>
         <a href="cv.pdf">CV</a>
@@ -200,17 +230,21 @@ footer { padding-top: 18px; border-top: 1px solid var(--line); color: var(--mute
   <section class="block" id="news">
     <h2>News</h2>
     <ul class="timeline">
+            <li>
+        <time>Dec 2026</time>
+        <span>Our paper <a href="https://arxiv.org/abs/2610.12052">Diffusion Removes Langevin's Conditioning Dependence: A Sharp Gaussian Analysis</a>, with Francis Bach and Pierre Marion, was accepted at ICLR 2027!</span>
+      </li>
       <li>
         <time>Dec 2026</time>
-        <span>Attending NeurIPS 2026 in Paris to present our paper at the PriGM workshop.</span>
-      </li>
-            <li>
-        <time>Oct 2026</time>
-        <span>Presented a poster on our work on diffusion models and Langevin sampling at the <a href="https://gdr-iasis.cnrs.fr/reunions/modeles-generatifs-diffusion-flow-matching/">GdR IASIS</a> day on generative models, Lyon (<a href="poster-diffusion-langevin.pdf">poster</a>).</span>
+        <span>Attended NeurIPS 2026 in Paris to present <a href="workshop-paper-diffusion-Langevin.pdf">our paper</a> at the <a href="https://sites.google.com/view/prigmneurips2026/home">PriGM workshop</a>.</span>
       </li>
       <li>
         <time>Oct 2026</time>
-        <span>New preprint on arXiv: <a href="paper-diffusion-Langevin.pdf">Diffusion Removes Langevin's Conditioning Dependence: A Sharp Gaussian Analysis</a>.</span>
+        <span>Presented a <a href="poster-diffusion-Langevin.pdf">poster</a> on our work on diffusion models and Langevin sampling at the <a href="https://gdr-iasis.cnrs.fr/reunions/modeles-generatifs-diffusion-flow-matching/">GdR IASIS</a> day on generative models, Lyon.</span>
+      </li>
+      <li>
+        <time>Oct 2026</time>
+        <span>New preprint on arXiv: <a href="https://arxiv.org/abs/2610.12052">Diffusion Removes Langevin's Conditioning Dependence: A Sharp Gaussian Analysis</a>.</span>
       </li>
       <li>
         <time>Oct 2026</time>
@@ -225,21 +259,13 @@ footer { padding-top: 18px; border-top: 1px solid var(--line); color: var(--mute
     <div class="pubs">
 
       <article class="pub">
-        <span class="venue">Preprint · 2026</span>
+        <span class="venue">ICLR 2027</span>
         <h3 class="pub-title">Diffusion Removes Langevin's Conditioning Dependence: A Sharp Gaussian Analysis</h3>
         <p><span class="me">Adam Perbost</span>, Francis Bach, Pierre Marion</p>
-        <p class="pub-note">A short version appeared at the NeurIPS 2026 Workshop on Principles of Generative Modeling (PriGM).</p>        <div class="pub-links">
-          <a href="paper-diffusion-Langevin.pdf">arXiv</a>
-        </div>
-      </article>
-
-      <article class="pub">
-        <span class="venue">NeurIPS 2026 Workshop · PriGM</span>
-        <h3 class="pub-title">Diffusion Removes Langevin's Conditioning Dependence: A Sharp Gaussian Analysis</h3>
-        <p><span class="me">Adam Perbost</span>, Francis Bach, Pierre Marion</p>
-        <p class="pub-note">Workshop on Principles of Generative Modeling. Short version of the preprint above.</p>        <div class="pub-links">
-          <a href="workshop-paper-diffusion-Langevin.pdf">Paper</a>
-          <a href="poster-diffusion-Langevin.pdf">Poster</a>
+        <p class="pub-note">International Conference on Learning Representations (ICLR), 2027. A preliminary version appeared at the NeurIPS 2026 Workshop on Principles of Generative Modeling (PriGM).</p>
+        <div class="pub-links">
+          <a href="https://arxiv.org/abs/2610.12052">arXiv</a>
+          <a href="poster-diffusion-Langevin-PriGM.pdf">Poster</a>
         </div>
       </article>
 
